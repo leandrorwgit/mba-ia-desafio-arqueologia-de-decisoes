@@ -1,0 +1,34 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+LAYOUT_LEFT_RIGHT()
+Person(recepcao, "Equipe da clínica", "Recepção e profissionais")
+Person(paciente, "Paciente", "Usuário do app")
+System_Ext(mobile, "App do paciente", "Cliente REST fora deste repositório")
+System_Boundary(h, "Horalis") {
+  Container(nginx, "Nginx", "Nginx 1.27", "Proxy HTTP")
+  Container(app, "Aplicação", "PHP 8.2 / Laravel 10 / Blade", "Painel, API REST v1 e domínio")
+  Container(worker, "Worker", "PHP 8.2 / Laravel Queue", "Processa notificações")
+  Container(scheduler, "Scheduler", "PHP 8.2 / Laravel Scheduler", "Dispara tarefas agendadas")
+  ContainerDb(db, "PostgreSQL", "PostgreSQL 16", "Dados relacionais e tenant_id")
+  Container(redis, "Redis", "Redis 7", "Fila, cache e sessões")
+}
+System_Ext(s3, "S3", "Armazenamento de anexos")
+System_Ext(meta, "WhatsApp Cloud API", "HTTP")
+System_Ext(twilio, "Twilio", "HTTPS API")
+System_Ext(sentry, "Sentry", "HTTPS")
+Rel(recepcao, nginx, "HTTPS")
+Rel(paciente, mobile, "Usa")
+Rel(mobile, nginx, "HTTPS REST /api/v1")
+Rel(nginx, app, "HTTP")
+Rel(app, db, "SQL / PostgreSQL")
+Rel(app, redis, "Redis protocol")
+Rel(worker, redis, "Redis queue protocol")
+Rel(scheduler, redis, "Redis protocol")
+Rel(scheduler, db, "SQL / PostgreSQL")
+Rel(worker, db, "SQL / PostgreSQL")
+Rel(app, s3, "HTTPS S3 API")
+Rel(app, sentry, "HTTPS events")
+Rel(worker, meta, "HTTPS API")
+Rel(worker, twilio, "HTTPS API")
+@enduml
+

@@ -1,0 +1,29 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+LAYOUT_LEFT_RIGHT()
+Container_Boundary(app, "Aplicação Laravel — PHP 8.2 / Laravel 10") {
+  Component(web, "Rotas e controladores web", "Laravel MVC", "Painel de recepção e profissionais")
+  Component(api, "API v1", "Laravel Controllers + Sanctum", "Autenticação e operações do app")
+  Component(tenant, "Identificação e escopo tenant", "Middleware + Eloquent global scope", "Define tenant_id da requisição")
+  Component(agenda, "Domínio de agenda", "Models e serviços Laravel", "Horários, agendamentos, bloqueios e lista de espera")
+  Component(anexos, "Armazenamento de anexos", "Laravel Filesystem S3", "Upload e URLs temporárias")
+  Component(lembretes, "Orquestração de lembretes", "Laravel Scheduler + Jobs + canais", "Enfileira e envia WhatsApp/SMS")
+}
+ContainerDb(db, "PostgreSQL", "PostgreSQL 16", "Dados compartilhados com tenant_id")
+Container(redis, "Redis", "Redis 7", "Fila, cache e sessões")
+System_Ext(s3, "S3", "Objetos privados")
+System_Ext(meta, "WhatsApp Cloud API", "HTTPS")
+System_Ext(twilio, "Twilio SMS", "HTTPS")
+System_Ext(sentry, "Sentry", "Erros")
+Rel(web, tenant, "Middleware e contexto")
+Rel(api, tenant, "Sanctum e middleware tenant")
+Rel(web, agenda, "Usa")
+Rel(api, agenda, "Usa")
+Rel(tenant, db, "Tenant context / SQL")
+Rel(agenda, db, "Eloquent / SQL")
+Rel(anexos, s3, "HTTPS S3 API")
+Rel(lembretes, redis, "Enfileira jobs")
+Rel(lembretes, meta, "HTTPS")
+Rel(lembretes, twilio, "HTTPS fallback")
+Rel(web, sentry, "Exceções")
+@enduml
