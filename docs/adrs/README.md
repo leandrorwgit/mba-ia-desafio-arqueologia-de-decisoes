@@ -24,11 +24,9 @@ graph TD
 
 ## Candidatos avaliados sem ADR
 
-- **Laravel 10 / PHP 8.2 (40d1dc9, `composer.json`)**: atualização de versão de stack, mas o Slack registra que foi somente dependência sem mudança de API; não há evidência de escolha estrutural nova, evidente como atualização de versão e estável como diretriz de arquitetura.
-- **Meilisearch / Scout (a08461f, `contexto/slack/geral.md`)**: piloto explicitamente temporário por duas semanas e revertido em 06/06/2023; não foi estável nem se tornou parte estrutural.
-- **Laravel Pint (d179407, `contexto/slack/geral.md`)**: ferramenta de formatação, não estrutura do sistema; mudança evidente no histórico e sujeita a convenção de equipe.
-- **Timeout e tentativas do worker (83763e2, `contexto/slack/arquitetura.md`)**: ajuste operacional motivado por incidente e parâmetros revisáveis; não define estrutura de componentes.
-- **Compose aguardar Postgres e rodar migrations (eff7ee9, `docker-compose.yml`)**: conveniência do ambiente de desenvolvimento, não arquitetura de produção.
-- **Postgres 16 (c83bd4a, `docker-compose.yml`)**: atualização de versão do container local; não há rastro de decisão estrutural.
-
-
+- **Laravel 10 / PHP 8.2 (40d1dc9, `composer.json`)**: não introduz decisão estrutural, pois o Slack registra upgrade somente de dependências sem mudança externa na API; é evidente como atualização de versão no histórico e não é estável como escolha arquitetural independente, podendo evoluir em upgrades rotineiros.
+- **Meilisearch / Scout (a08461f, `contexto/slack/geral.md`)**: foi piloto de busca, não estrutura estável; o período e a reversão são evidentes no Slack e nos commits `307e564` e `c99efbb`; não se tornou componente duradouro.
+- **Laravel Pint (d179407, `contexto/slack/geral.md`)**: formatador não estrutural para arquitetura de runtime; a troca é evidente no commit e no Slack, mas a ferramenta/convenção é revisável e não constitui decisão estável de arquitetura.
+- **Timeout e tentativas do worker (83763e2, `contexto/slack/arquitetura.md`)**: são parâmetros operacionais, não uma estrutura do sistema; incidente e ajuste são evidentes no rastro, e os valores são deliberadamente revisáveis, portanto não estáveis como decisão arquitetural.
+- **Compose aguardar Postgres e rodar migrations (eff7ee9, `docker-compose.yml`)**: conveniência de inicialização local, não estrutura de produção; o comportamento é evidente no commit, mas é específico do ambiente de desenvolvimento e revisável, sem estabilidade arquitetural.
+- **Postgres 16 (c83bd4a, `docker-compose.yml`)**: atualização da versão do container local, não mudança estrutural no desenho; o bump é evidente no commit, mas versões mudam por manutenção e não formam decisão arquitetural estável.
